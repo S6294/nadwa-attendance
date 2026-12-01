@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>উপস্থিতি হিসাব ক্যালকুলেটর</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#637083;--line:#dce2e8;--accent:#146c52;--soft:#eaf5f0;--warn:#fff4df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;line-height:1.5}
+main{max-width:900px;margin:24px auto;padding:0 14px 40px}.hero{padding:22px 20px;background:#123f34;color:white;border-radius:18px;margin-bottom:16px}.hero h1{font-size:24px;margin:0 0 5px}.hero p{margin:0;color:#dcece5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #17212b08}
+h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd4dd;border-radius:10px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:13px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
+button{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:white;margin-top:12px}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{padding:14px;border-radius:13px;background:var(--soft);border:1px solid #d4e9df}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:24px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
+.metric.primary{background:#123f34;color:white;border-color:#123f34}.metric.primary small{color:#dcece5}
+.note{background:var(--warn);border-radius:10px;padding:11px 13px;font-size:13px;color:#684a14;margin-top:12px}
+.error{color:#a12626;font-weight:650;margin-top:10px}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
+@media(max-width:620px){.grid,.results{grid-template-columns:1fr 1fr}.metric strong{font-size:21px}.hero h1{font-size:21px}}
+@media(max-width:400px){.grid,.results{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>উপস্থিতি হিসাব ক্যালকুলেটর</h1>
+    <p>শুক্রবারের ছুটি, অফিসিয়াল ছুটি, অনুপস্থিত ঘণ্টা এবং ভবিষ্যৎ ৭৫% লক্ষ্য—সব এক জায়গায় হিসাব করুন।</p>
+  </header>
+
+  <section class="card">
+    <h2>১. প্রতিষ্ঠানের ক্লাসের নিয়ম</h2>
+    <div class="grid">
+      <div><label for="start">ক্লাস শুরুর তারিখ</label><input id="start" type="date" value="2026-04-12"></div>
+      <div><label for="offday">সাপ্তাহিক ছুটির দিন</label><select id="offday"><option value="0">রবিবার</option><option value="1">সোমবার</option><option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option><option value="5" selected>শুক্রবার</option><option value="6">শনিবার</option></select></div>
+      <div><label for="hours">প্রতিদিন ক্লাস (ঘণ্টা)</label><input id="hours" type="number" min="0.5" step="0.5" value="7"></div>
+      <div><label for="target">লক্ষ্য উপস্থিতি (%)</label><input id="target" type="number" min="1" max="100" step="0.1" value="75"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>২. আগের নিশ্চিত উপস্থিতির তথ্য</h2>
+    <div class="grid">
+      <div><label for="baseDate">যে তারিখে শেষ পার্সেন্টেজ বের হয়েছিল</label><input id="baseDate" type="date" value="2026-10-26"></div>
+      <div><label for="basePct">সেই দিনের উপস্থিতি (%)</label><input id="basePct" type="number" min="0" max="100" step="0.01" value="72"></div>
+      <div><label for="asOf">বর্তমান হিসাবের তারিখ</label><input id="asOf" type="date" value="2026-12-01"></div>
+      <div><label for="absent">শেষ পার্সেন্টেজের পর থেকে অনুপস্থিত (ঘণ্টা)</label><input id="absent" type="number" min="0" step="0.5" value="47"></div>
+    </div>
+    <p class="hint">শেষ পার্সেন্টেজের তারিখের পরের দিন থেকে বর্তমান তারিখ পর্যন্ত অনুপস্থিত ঘণ্টা লিখুন।</p>
+  </section>
+
+  <section class="card">
+    <h2>৩. অফিসিয়াল ছুটি / যেদিন নিয়মিত ক্লাস হয়নি</h2>
+    <label for="holidays">প্রতি লাইনে একটি তারিখ (YYYY-MM-DD)</label>
+    <textarea id="holidays">2026-05-29
+2026-05-30
+2026-05-31
+2026-06-01
+2026-06-02
+2026-06-03
+2026-06-26
+2026-08-15
+2026-08-19
+2026-08-20
+2026-08-21
+2026-08-22
+2026-08-23
+2026-08-24
+2026-08-25
+2026-08-26
+2026-08-27
+2026-08-28
+2026-08-29
+2026-08-30
+2026-08-31
+2026-09-01
+2026-09-02
+2026-09-03
+2026-09-04
+2026-09-05
+2026-09-06
+2026-09-07
+2026-09-08
+2026-09-09
+2026-10-02</textarea>
+    <p class="hint">দারুল উলূম নদওয়াতুল উলামার ২০২৬–২৭ সালের ছুটির বিজ্ঞপ্তি অনুযায়ী তারিখ বসানো হয়েছে। পরীক্ষার সময় (১৯–২৫ আগস্ট) ও শীতকালীন/অর্ধবার্ষিক ছুটি (২৬ আগস্ট–৯ সেপ্টেম্বর) ক্লাস-বিহীন ধরে নেওয়া হয়েছে। কোনো তারিখ শুক্রবার হলে আলাদা করে বাদ দেওয়ার দরকার নেই।</p>
+  </section>
+
+  <section class="card">
+    <h2>৪. ভবিষ্যৎ পরিকল্পনা</h2>
+    <div class="grid">
+      <div><label for="futureDate">যে তারিখ পর্যন্ত হিসাব চান</label><input id="futureDate" type="date" value="2026-12-20"></div>
+      <div><label for="futureAbsent">এই সময়ে সম্ভাব্য অনুপস্থিতি (ঘণ্টা)</label><input id="futureAbsent" type="number" min="0" step="0.5" value="0"></div>
+    </div>
+    <p class="hint">এখানে ০ দিলে ধরে নেওয়া হবে ভবিষ্যতে কোনো ক্লাস মিস করবে না।</p>
+  </section>
+
+  <button id="calc">হিসাব করুন</button>
+  <div id="error" class="error" role="alert"></div>
+
+  <section class="card" aria-live="polite">
+    <h2>ফলাফল</h2>
+    <div class="results">
+      <div class="metric primary"><small>বর্তমান উপস্থিতি</small><strong id="current">—</strong></div>
+      <div class="metric"><small>বর্তমান পর্যন্ত মোট ক্লাস</small><strong id="total">—</strong></div>
+      <div class="metric"><small>এ পর্যন্ত অনুপস্থিত</small><strong id="missed">—</strong></div>
+    </div>
+    <div class="results" style="margin-top:10px">
+      <div class="metric"><small>ভবিষ্যৎ তারিখে সম্ভাব্য উপস্থিতি</small><strong id="forecast">—</strong></div>
+      <div class="metric"><small>লক্ষ্যে থাকতে ভবিষ্যতে সর্বোচ্চ মিস</small><strong id="allow">—</strong></div>
+      <div class="metric"><small>লক্ষ্যের জন্য দরকারি ভবিষ্যৎ উপস্থিতি</small><strong id="need">—</strong></div>
+    </div>
+    <div id="message" class="note">তথ্য দিয়ে “হিসাব করুন” চাপুন।</div>
+  </section>
+  <p class="footer">এই ক্যালকুলেটর ক্লাসের ঘণ্টা ধরে হিসাব করে। প্রতিষ্ঠানের অফিসিয়াল রেকর্ডের সঙ্গে মিলিয়ে নেবেন।</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const dayMs = 86400000;
+function parseDate(s){ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)); }
+function iso(d){return d.toISOString().slice(0,10)}
+function countClassDays(from,to,offday,holidays){
+  if(!from||!to||to<from) return 0;
+  let count=0;
+  for(let t=from.getTime();t<=to.getTime();t+=dayMs){
+    const d=new Date(t);
+    if(d.getUTCDay()!==offday && !holidays.has(iso(d))) count++;
+  }
+  return count;
+}
+function fmt(n){return Number.isFinite(n)?n.toFixed(2)+'%':'—'}
+function run(){
+  $('error').textContent='';
+  const start=parseDate($('start').value), base=parseDate($('baseDate').value), asOf=parseDate($('asOf').value), future=parseDate($('futureDate').value);
+  const off=Number($('offday').value), hrs=Number($('hours').value), pct=Number($('basePct').value), absent=Number($('absent').value), fAbsent=Number($('futureAbsent').value), target=Number($('target').value);
+  const holidays=new Set($('holidays').value.split(/\s+/).map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));
+  if(!start||!base||!asOf||!future){$('error').textContent='সব তারিখ পূরণ করুন।';return}
+  if(base<start||asOf<base||future<asOf){$('error').textContent='তারিখের ক্রম ঠিক করুন: ক্লাস শুরু ≤ শেষ পার্সেন্টেজের তারিখ ≤ বর্তমান তারিখ ≤ ভবিষ্যৎ তারিখ।';return}
+  if(!(hrs>0)||pct<0||pct>100||absent<0||fAbsent<0||target<=0||target>100){$('error').textContent='ঘণ্টা, পার্সেন্টেজ ও অনুপস্থিতির মান যাচাই করুন।';return}
+  const baseHours=countClassDays(start,base,off,holidays)*hrs;
+  const afterHours=countClassDays(new Date(base.getTime()+dayMs),asOf,off,holidays)*hrs;
+  const futureHours=countClassDays(new Date(asOf.getTime()+dayMs),future,off,holidays)*hrs;
+  if(absent>afterHours){$('error').textContent=`অনুপস্থিত ${absent} ঘণ্টা, কিন্তু ওই সময়ে নির্ধারিত ক্লাস মাত্র ${afterHours} ঘণ্টা। ছুটির তালিকা বা অনুপস্থিতির ঘণ্টা ঠিক করুন।`;return}
+  if(fAbsent>futureHours){$('error').textContent=`ভবিষ্যৎ অনুপস্থিতি ${fAbsent} ঘণ্টা, কিন্তু ভবিষ্যৎ ক্লাস মাত্র ${futureHours} ঘণ্টা।`;return}
+  const baseAtt=baseHours*pct/100;
+  const currentTotal=baseHours+afterHours;
+  const currentAtt=baseAtt+(afterHours-absent);
+  const currentPct=currentTotal?currentAtt/currentTotal*100:0;
+  const futureTotal=currentTotal+futureHours;
+  const futureAtt=currentAtt+(futureHours-fAbsent);
+  const forecastPct=futureTotal?futureAtt/futureTotal*100:0;
+  const maxMiss=Math.max(0,currentAtt+futureHours-target/100*futureTotal);
+  const needAttend=Math.max(0,target/100*futureTotal-currentAtt);
+  $('current').textContent=fmt(currentPct);
+  $('total').textContent=currentTotal.toFixed(1)+' ঘণ্টা';
+  $('missed').textContent=(baseHours-baseAtt+absent).toFixed(1)+' ঘণ্টা';
+  $('forecast').textContent=fmt(forecastPct);
+  $('allow').textContent=Math.min(futureHours,maxMiss).toFixed(1)+' ঘণ্টা';
+  $('need').textContent=Math.min(futureHours,needAttend).toFixed(1)+' ঘণ্টা';
+  let msg=`${iso(asOf)} তারিখে হিসাব: আগের মোট ক্লাস ${baseHours.toFixed(1)} ঘণ্টা; এরপর ক্লাস ${afterHours.toFixed(1)} ঘণ্টা। ${iso(future)} পর্যন্ত ভবিষ্যৎ ক্লাস ${futureHours.toFixed(1)} ঘণ্টা।`;
+  if(forecastPct>=target) msg+=` লক্ষ্য ${target}% পূরণ হবে (আপনার দেওয়া ভবিষ্যৎ অনুপস্থিতি ধরে)।`;
+  else msg+=` লক্ষ্য ${target}% পূরণ হবে না। ভবিষ্যৎ সময়ে যতটা সম্ভব সব ক্লাসে উপস্থিত থাকতে হবে; এই অনুমানে লক্ষ্য থেকে ${(target-forecastPct).toFixed(2)} শতাংশ পয়েন্ট কম থাকবে।`;
+  $('message').textContent=msg;
+}
+$('calc').addEventListener('click',run);
+run();
+</script>
+</body>
+</html>
