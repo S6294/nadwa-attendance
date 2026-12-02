@@ -1,59 +1,101 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>উপস্থিতি হিসাব ক্যালকুলেটর</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06261f"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306261f'/%3E%3Cpath d='M16 52V30C16 20 24 13 32 9c8 4 16 11 16 21v22z' fill='%23c9a24b'/%3E%3C/svg%3E">
+<title>Attendance Calculator Pro</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#17212b;--muted:#637083;--line:#dce2e8;--accent:#146c52;--soft:#eaf5f0;--warn:#fff4df}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;line-height:1.5}
-main{max-width:900px;margin:24px auto;padding:0 14px 40px}.hero{padding:22px 20px;background:#123f34;color:white;border-radius:18px;margin-bottom:16px}.hero h1{font-size:24px;margin:0 0 5px}.hero p{margin:0;color:#dcece5}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 3px 12px #17212b08}
-h2{font-size:18px;margin:0 0 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-label{display:block;font-size:14px;font-weight:650;margin-bottom:5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd4dd;border-radius:10px;background:white;color:var(--ink);font:inherit}
-textarea{min-height:120px;font-family:ui-monospace,monospace;font-size:13px}.hint{font-size:12px;color:var(--muted);margin-top:5px}
-button{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:700;cursor:pointer;background:var(--accent);color:white;margin-top:12px}
-.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.metric{padding:14px;border-radius:13px;background:var(--soft);border:1px solid #d4e9df}.metric small{display:block;color:var(--muted);font-size:12px}.metric strong{font-size:24px;display:block;margin-top:3px;font-variant-numeric:tabular-nums}
-.metric.primary{background:#123f34;color:white;border-color:#123f34}.metric.primary small{color:#dcece5}
-.note{background:var(--warn);border-radius:10px;padding:11px 13px;font-size:13px;color:#684a14;margin-top:12px}
-.error{color:#a12626;font-weight:650;margin-top:10px}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:18px}
-@media(max-width:620px){.grid,.results{grid-template-columns:1fr 1fr}.metric strong{font-size:21px}.hero h1{font-size:21px}}
-@media(max-width:400px){.grid,.results{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<main>
-  <header class="hero">
-    <h1>উপস্থিতি হিসাব ক্যালকুলেটর</h1>
-    <p>শুক্রবারের ছুটি, অফিসিয়াল ছুটি, অনুপস্থিত ঘণ্টা এবং ভবিষ্যৎ ৭৫% লক্ষ্য—সব এক জায়গায় হিসাব করুন।</p>
-  </header>
+:root{--ivory:#f6f2e9;--paper:#fffdf8;--ink:#14241d;--mute:#6d7a72;--line:#e3ddcc;--emerald:#0e5a45;--deep:#06261f;--gold:#c9a24b;--gold2:#e8cc86;--bad:#b4472f;--r:22px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:"Noto Sans Bengali","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+[lang=ur] body{font-family:"Noto Naskh Arabic","Noto Nastaliq Urdu","Geeza Pro",system-ui,sans-serif;line-height:1.9}
+main{max-width:980px;margin:auto;padding:14px 14px 40px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:24px 24px 28px;color:#fff;background:linear-gradient(160deg,#06261f 0,#0b4636 60%,#0e5a45 100%);box-shadow:0 24px 50px #06261f30}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 100% 0,#ffffff08 0 10deg,transparent 10deg 20deg);pointer-events:none}
+.hero:after{content:"";position:absolute;inset:10px;border:1px solid #e8cc8655;border-radius:22px;pointer-events:none}
+.top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{width:46px;height:46px;border-radius:50% 50% 14px 14px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:var(--deep);display:grid;place-items:center;font-size:21px;font-weight:900}
+.brand b{display:block;font-size:15px;letter-spacing:.4px}.brand small{color:var(--gold2);font-size:11px}
+.langs{display:flex;background:#ffffff14;border:1px solid #ffffff2e;border-radius:999px;padding:3px}
+.langs button{border:0;background:none;color:#e6f2ec;font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.langs button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep);font-weight:800}
+.hero h1{position:relative;z-index:1;font-size:clamp(27px,6vw,42px);line-height:1.25;margin:26px 0 8px;font-weight:800}
+.hero p{position:relative;z-index:1;margin:0;color:#cfe5da;max-width:620px;font-size:14px}
+.acts{position:relative;z-index:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:14px;padding:12px 17px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep)}
+.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff40}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;box-shadow:0 10px 30px #3a2f1210}
+.card h2{font-size:17px;margin:0 0 2px}.card .sub{font-size:12px;color:var(--mute);margin:0 0 15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d8d1bd;border-radius:13px;background:#fff;color:var(--ink);font:inherit;outline:none}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+textarea{min-height:130px;direction:ltr;text-align:left;font:12px/1.7 ui-monospace,monospace}
+.hint{font-size:11.5px;color:var(--mute);margin:8px 0 0}
+.go{width:100%;padding:16px;font-size:16px;background:linear-gradient(135deg,#0e5a45,#06261f);color:#fff;border-radius:18px;margin:6px 0;box-shadow:0 12px 26px #0e5a4535}
+.err{color:var(--bad);font-weight:700;font-size:13px;margin:6px 2px;min-height:4px}
+.res{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center}
+.gauge{position:relative;width:210px;height:210px;margin:auto}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:11;stroke-linecap:round}
+.gauge .bg{stroke:#ece5d2}.gauge .fg{stroke:var(--emerald);stroke-dasharray:408;stroke-dashoffset:408;transition:stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1),stroke .3s}
+.gauge .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge strong{font-size:44px;line-height:1;font-variant-numeric:tabular-nums}.gauge small{font-size:12px;color:var(--mute);margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:#7a5a12;background:#f7ecd0;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.mets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.m{padding:13px 14px;border:1px solid var(--line);border-radius:16px;background:#fbf8ef}
+.m small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}.m b{display:block;font-size:22px;margin-top:3px;font-variant-numeric:tabular-nums}
+.m.wide{grid-column:1/-1;background:linear-gradient(145deg,#06261f,#0e5a45);color:#fff;border:0}.m.wide small{color:var(--gold2)}
+.note{margin-top:14px;padding:13px 15px;border-radius:14px;background:#f7ecd0;color:#6b4e10;font-size:13px;font-weight:600}
+.note.ok{background:#dff1e7;color:#0b4a37}.note.no{background:#f9e0d9;color:#8a3420}
+.ra{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.ra .btn{background:#fff;border:1px solid #d8d1bd;color:#0b4a37}
+.priv{margin-top:14px;padding:12px 14px;border-radius:14px;background:#eef6f0;color:#2f5846;font-size:12px}
+.foot{text-align:center;color:var(--mute);font-size:12px;padding:16px 8px}
+.by{display:inline-block;margin-top:8px;padding:6px 16px;border-radius:999px;border:1px solid var(--gold);color:#7a5a12;font-weight:800;background:#fff9e8}
+[dir=rtl] input[type=number],[dir=rtl] input[type=date]{text-align:right}
+body{background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 6l5 11 12-5-5 12 11 5-11 5 5 12-12-5-5 11-5-11-12 5 5-12-11-5 11-5-5-12 12 5z' fill='none' stroke='%23c9a24b' stroke-opacity='.16'/%3E%3C/svg%3E")}
+.hero:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M32 6l5 11 12-5-5 12 11 5-11 5 5 12-12-5-5 11-5-11-12 5 5-12-11-5 11-5-5-12 12 5z' fill='none' stroke='%23e8cc86' stroke-opacity='.2'/%3E%3C/svg%3E");-webkit-mask-image:linear-gradient(135deg,#000,transparent 65%);mask-image:linear-gradient(135deg,#000,transparent 65%)}
+.logo{width:56px;height:56px;filter:drop-shadow(0 5px 12px #0007)}.brand b{font-size:17px;letter-spacing:.3px}
+.hero h1{background:linear-gradient(180deg,#fff 35%,#e8cc86);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid #e8cc8688;background:#ffffff10;color:#f3e6bd}
+.gold{box-shadow:0 8px 20px #c9a24b45}
+.card{border-color:#e8dfc6;background:linear-gradient(180deg,#fffefa,#fffbf0)}
+.card:before{content:"";position:absolute;top:0;inset-inline:24px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2))}
+.card h2{display:flex;align-items:center;gap:8px}.card h2:before{content:"✦";color:var(--gold);font-size:14px}
+.m{border-inline-start:3px solid var(--gold)}
+.go{border:1px solid var(--gold);box-shadow:0 12px 26px #0e5a4540,inset 0 1px 0 #ffffff30}
+.gauge .fg{filter:drop-shadow(0 0 6px #c9a24b66)}
+.gauge strong{background:linear-gradient(180deg,#0e5a45,#06261f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot .seal{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;color:var(--emerald);font-weight:800;font-size:15px}.foot .seal svg{width:32px;height:32px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.res{grid-template-columns:1fr}.hero{padding:20px 18px 24px}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{background:#fff}.acts,.go,.ra,.langs{display:none!important}.card,.hero{box-shadow:none}main{padding:0}}
+</style></head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9b"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#9c7a2c"/></linearGradient><symbol id="lg" viewBox="0 0 64 64"><path d="M8 60V30C8 16 21 6 32 2c11 4 24 14 24 28v30z" fill="url(#gf)"/><path d="M16 60V31c0-9 6-16 16-21 10 5 16 12 16 21v29z" fill="#06261f"/><path d="M32 22l2.8 5.8 6.2.9-4.5 4.4 1.1 6.2L32 36.3l-5.6 3 1.1-6.2-4.5-4.4 6.2-.9z" fill="url(#gf)"/></symbol></defs></svg><main>
+<header class="hero">
+ <div class="top"><div class="brand"><svg class="logo" aria-hidden="true"><use href="#lg"/></svg><div><b>Nadwa Attendance Pro</b><small data-i="bt"></small></div></div>
+ <div class="langs" role="group" aria-label="Language"><button data-l="bn">বাংলা</button><button data-l="ur">اردو</button><button data-l="en">English</button></div></div>
+ <h1 data-i="title"></h1><p data-i="intro"></p><div class="chips"><span data-i="c1"></span><span data-i="c2"></span><span data-i="c3"></span></div>
+ <div class="acts"><button class="btn gold" id="shareSite" data-i="shareSite"></button><button class="btn ghost" id="dlSite" data-i="dlSite"></button></div>
+</header>
 
-  <section class="card">
-    <h2>১. প্রতিষ্ঠানের ক্লাসের নিয়ম</h2>
-    <div class="grid">
-      <div><label for="start">ক্লাস শুরুর তারিখ</label><input id="start" type="date" value="2026-04-12"></div>
-      <div><label for="offday">সাপ্তাহিক ছুটির দিন</label><select id="offday"><option value="0">রবিবার</option><option value="1">সোমবার</option><option value="2">মঙ্গলবার</option><option value="3">বুধবার</option><option value="4">বৃহস্পতিবার</option><option value="5" selected>শুক্রবার</option><option value="6">শনিবার</option></select></div>
-      <div><label for="hours">প্রতিদিন ক্লাস (ঘণ্টা)</label><input id="hours" type="number" min="0.5" step="0.5" value="7"></div>
-      <div><label for="target">লক্ষ্য উপস্থিতি (%)</label><input id="target" type="number" min="1" max="100" step="0.1" value="75"></div>
-    </div>
-  </section>
+<section class="card"><h2 data-i="rules"></h2><p class="sub" data-i="rulesSub"></p><div class="grid">
+<div><label for="start" data-i="start"></label><input id="start" type="date" value="2026-04-12"></div>
+<div><label for="off" data-i="off"></label><select id="off"><option value="0" data-i="d0"></option><option value="1" data-i="d1"></option><option value="2" data-i="d2"></option><option value="3" data-i="d3"></option><option value="4" data-i="d4"></option><option value="5" selected data-i="d5"></option><option value="6" data-i="d6"></option></select></div>
+<div><label for="hours" data-i="hours"></label><input id="hours" type="number" min="0.5" step="0.5" value="7"></div>
+<div><label for="target" data-i="target"></label><input id="target" type="number" min="1" max="100" step="0.1" value="75"></div>
+</div></section>
 
-  <section class="card">
-    <h2>২. আগের নিশ্চিত উপস্থিতির তথ্য</h2>
-    <div class="grid">
-      <div><label for="baseDate">যে তারিখে শেষ পার্সেন্টেজ বের হয়েছিল</label><input id="baseDate" type="date" value="2026-10-26"></div>
-      <div><label for="basePct">সেই দিনের উপস্থিতি (%)</label><input id="basePct" type="number" min="0" max="100" step="0.01" value="72"></div>
-      <div><label for="asOf">বর্তমান হিসাবের তারিখ</label><input id="asOf" type="date" value="2026-12-01"></div>
-      <div><label for="absent">শেষ পার্সেন্টেজের পর থেকে অনুপস্থিত (ঘণ্টা)</label><input id="absent" type="number" min="0" step="0.5" value="47"></div>
-    </div>
-    <p class="hint">শেষ পার্সেন্টেজের তারিখের পরের দিন থেকে বর্তমান তারিখ পর্যন্ত অনুপস্থিত ঘণ্টা লিখুন।</p>
-  </section>
+<section class="card"><h2 data-i="prev"></h2><p class="sub" data-i="prevSub"></p><div class="grid">
+<div><label for="bd" data-i="bd"></label><input id="bd" type="date" value="2026-10-26"></div>
+<div><label for="bp" data-i="bp"></label><input id="bp" type="number" min="0" max="100" step="0.01" value="92"></div>
+<div><label for="ao" data-i="ao"></label><input id="ao" type="date" value="2026-12-02"></div>
+<div><label for="ab" data-i="ab"></label><input id="ab" type="number" min="0" step="0.5" value="15"></div>
+</div><p class="hint" data-i="abHint"></p></section>
 
-  <section class="card">
-    <h2>৩. অফিসিয়াল ছুটি / যেদিন নিয়মিত ক্লাস হয়নি</h2>
-    <label for="holidays">প্রতি লাইনে একটি তারিখ (YYYY-MM-DD)</label>
-    <textarea id="holidays">
-2026-05-26
+<section class="card"><h2 data-i="hol"></h2><p class="sub">Darul Uloom Nadwatul Ulama • 2026</p><label for="hl" data-i="holLabel"></label><textarea id="hl">2026-05-26
 2026-05-27
 2026-05-28
 2026-05-29
@@ -90,88 +132,80 @@ button{border:0;border-radius:11px;padding:12px 17px;font:inherit;font-weight:70
 2026-09-07
 2026-09-08
 2026-09-09
-2026-10-02</textarea>
-    <p class="hint">আপনার নিশ্চিত করা দারুল উলূম নদওয়াতুল উলামার অফিসিয়াল ছুটির তারিখ অনুযায়ী তালিকা বসানো হয়েছে: ঈদুল আজহা ২৬ মে–৪ জুন, আশুরা ২৬ জুন, স্বাধীনতা দিবস ১৫ আগস্ট, অর্ধবার্ষিক পরীক্ষা ১৬–২৫ আগস্ট, অর্ধবার্ষিক ছুটি ২৬ আগস্ট–৯ সেপ্টেম্বর এবং গান্ধী জয়ন্তী ২ অক্টোবর ২০২৬। কোনো তারিখ শুক্রবার হলে আলাদা করে বাদ দেওয়ার দরকার নেই।</p>
-  </section>
+2026-10-02</textarea><p class="hint" data-i="holHint"></p></section>
 
-  <section class="card">
-    <h2>৪. ভবিষ্যৎ পরিকল্পনা</h2>
-    <div class="grid">
-      <div><label for="futureDate">যে তারিখ পর্যন্ত হিসাব চান</label><input id="futureDate" type="date" value="2026-12-20"></div>
-      <div><label for="futureAbsent">এই সময়ে সম্ভাব্য অনুপস্থিতি (ঘণ্টা)</label><input id="futureAbsent" type="number" min="0" step="0.5" value="0"></div>
-    </div>
-    <p class="hint">এখানে ০ দিলে ধরে নেওয়া হবে ভবিষ্যতে কোনো ক্লাস মিস করবে না।</p>
-  </section>
+<section class="card"><h2 data-i="fut"></h2><p class="sub" data-i="futSub"></p><div class="grid">
+<div><label for="fd" data-i="fd"></label><input id="fd" type="date" value="2026-12-20"></div>
+<div><label for="fa" data-i="fa"></label><input id="fa" type="number" min="0" step="0.5" value="0"></div>
+</div><p class="hint" data-i="faHint"></p></section>
 
-  <button id="calc">হিসাব করুন</button>
-  <div id="error" class="error" role="alert"></div>
+<button class="btn go" id="calc" data-i="calc"></button><div class="err" id="err" role="alert"></div>
 
-  <section class="card" aria-live="polite">
-    <h2>ফলাফল</h2>
-    <div class="results">
-      <div class="metric primary"><small>বর্তমান উপস্থিতি</small><strong id="current">—</strong></div>
-      <div class="metric"><small>বর্তমান পর্যন্ত মোট ক্লাস</small><strong id="total">—</strong></div>
-      <div class="metric"><small>এ পর্যন্ত অনুপস্থিত</small><strong id="missed">—</strong></div>
-    </div>
-    <div class="results" style="margin-top:10px">
-      <div class="metric"><small>ভবিষ্যৎ তারিখে সম্ভাব্য উপস্থিতি</small><strong id="forecast">—</strong></div>
-      <div class="metric"><small>লক্ষ্যে থাকতে ভবিষ্যতে সর্বোচ্চ মিস</small><strong id="allow">—</strong></div>
-      <div class="metric"><small>লক্ষ্যের জন্য দরকারি ভবিষ্যৎ উপস্থিতি</small><strong id="need">—</strong></div>
-    </div>
-    <div id="message" class="note">তথ্য দিয়ে “হিসাব করুন” চাপুন।</div>
-  </section>
-  <p class="footer">এই ক্যালকুলেটর ক্লাসের ঘণ্টা ধরে হিসাব করে। প্রতিষ্ঠানের অফিসিয়াল রেকর্ডের সঙ্গে মিলিয়ে নেবেন।</p>
+<section class="card" aria-live="polite"><h2 data-i="result"></h2><p class="sub" id="tag"></p>
+<div class="res"><div class="gauge"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" id="fg" cx="75" cy="75" r="65"/></svg><div class="mid"><strong id="cur">—</strong><small data-i="cur"></small></div></div>
+<div><div class="mets">
+<div class="m"><small data-i="total"></small><b id="tot">—</b></div>
+<div class="m"><small data-i="missed"></small><b id="mis">—</b></div>
+<div class="m wide"><small data-i="forecast"></small><b id="fc">—</b></div>
+<div class="m"><small data-i="allow"></small><b id="al">—</b></div>
+<div class="m"><small data-i="need"></small><b id="nd">—</b></div></div></div></div>
+<div class="note" id="msg" data-i="prompt"></div>
+<div class="ra"><button class="btn" id="dlRep" data-i="dlRep"></button><button class="btn" id="shRep" data-i="shRep"></button><button class="btn" id="prt" data-i="prt"></button></div>
+<div class="priv" data-i="priv"></div></section>
+
+<footer class="foot"><div class="seal"><svg aria-hidden="true"><use href="#lg"/></svg>Nadwa Attendance Pro</div><div data-i="foot"></div><span class="by">Designed by Hasan (West Bengal)</span><div>© 2026</div></footer>
 </main>
 <script>
-const $ = id => document.getElementById(id);
-const dayMs = 86400000;
-function parseDate(s){ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(Date.UTC(y,m-1,d)); }
-function iso(d){return d.toISOString().slice(0,10)}
-function countClassDays(from,to,offday,holidays){
-  if(!from||!to||to<from) return 0;
-  let count=0;
-  for(let t=from.getTime();t<=to.getTime();t+=dayMs){
-    const d=new Date(t);
-    if(d.getUTCDay()!==offday && !holidays.has(iso(d))) count++;
-  }
-  return count;
-}
-function fmt(n){return Number.isFinite(n)?n.toFixed(2)+'%':'—'}
-function run(){
-  $('error').textContent='';
-  const start=parseDate($('start').value), base=parseDate($('baseDate').value), asOf=parseDate($('asOf').value), future=parseDate($('futureDate').value);
-  const off=Number($('offday').value), hrs=Number($('hours').value), pct=Number($('basePct').value), absent=Number($('absent').value), fAbsent=Number($('futureAbsent').value), target=Number($('target').value);
-  const holidays=new Set($('holidays').value.split(/\s+/).map(x=>x.trim()).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)));
-  if(!start||!base||!asOf||!future){$('error').textContent='সব তারিখ পূরণ করুন।';return}
-  if(base<start||asOf<base||future<asOf){$('error').textContent='তারিখের ক্রম ঠিক করুন: ক্লাস শুরু ≤ শেষ পার্সেন্টেজের তারিখ ≤ বর্তমান তারিখ ≤ ভবিষ্যৎ তারিখ।';return}
-  if(!(hrs>0)||pct<0||pct>100||absent<0||fAbsent<0||target<=0||target>100){$('error').textContent='ঘণ্টা, পার্সেন্টেজ ও অনুপস্থিতির মান যাচাই করুন।';return}
-  const baseHours=countClassDays(start,base,off,holidays)*hrs;
-  const afterHours=countClassDays(new Date(base.getTime()+dayMs),asOf,off,holidays)*hrs;
-  const futureHours=countClassDays(new Date(asOf.getTime()+dayMs),future,off,holidays)*hrs;
-  if(absent>afterHours){$('error').textContent=`অনুপস্থিত ${absent} ঘণ্টা, কিন্তু ওই সময়ে নির্ধারিত ক্লাস মাত্র ${afterHours} ঘণ্টা। ছুটির তালিকা বা অনুপস্থিতির ঘণ্টা ঠিক করুন।`;return}
-  if(fAbsent>futureHours){$('error').textContent=`ভবিষ্যৎ অনুপস্থিতি ${fAbsent} ঘণ্টা, কিন্তু ভবিষ্যৎ ক্লাস মাত্র ${futureHours} ঘণ্টা।`;return}
-  const baseAtt=baseHours*pct/100;
-  const currentTotal=baseHours+afterHours;
-  const currentAtt=baseAtt+(afterHours-absent);
-  const currentPct=currentTotal?currentAtt/currentTotal*100:0;
-  const futureTotal=currentTotal+futureHours;
-  const futureAtt=currentAtt+(futureHours-fAbsent);
-  const forecastPct=futureTotal?futureAtt/futureTotal*100:0;
-  const maxMiss=Math.max(0,currentAtt+futureHours-target/100*futureTotal);
-  const needAttend=Math.max(0,target/100*futureTotal-currentAtt);
-  $('current').textContent=fmt(currentPct);
-  $('total').textContent=currentTotal.toFixed(1)+' ঘণ্টা';
-  $('missed').textContent=(baseHours-baseAtt+absent).toFixed(1)+' ঘণ্টা';
-  $('forecast').textContent=fmt(forecastPct);
-  $('allow').textContent=Math.min(futureHours,maxMiss).toFixed(1)+' ঘণ্টা';
-  $('need').textContent=Math.min(futureHours,needAttend).toFixed(1)+' ঘণ্টা';
-  let msg=`${iso(asOf)} তারিখে হিসাব: আগের মোট ক্লাস ${baseHours.toFixed(1)} ঘণ্টা; এরপর ক্লাস ${afterHours.toFixed(1)} ঘণ্টা। ${iso(future)} পর্যন্ত ভবিষ্যৎ ক্লাস ${futureHours.toFixed(1)} ঘণ্টা।`;
-  if(forecastPct>=target) msg+=` লক্ষ্য ${target}% পূরণ হবে (আপনার দেওয়া ভবিষ্যৎ অনুপস্থিতি ধরে)।`;
-  else msg+=` লক্ষ্য ${target}% পূরণ হবে না। ভবিষ্যৎ সময়ে যতটা সম্ভব সব ক্লাসে উপস্থিত থাকতে হবে; এই অনুমানে লক্ষ্য থেকে ${(target-forecastPct).toFixed(2)} শতাংশ পয়েন্ট কম থাকবে।`;
-  $('message').textContent=msg;
-}
-$('calc').addEventListener('click',run);
-run();
-</script>
-</body>
-</html>
+const $=id=>document.getElementById(id),D=864e5;let lang='bn',rep='',R=null;
+const T={
+bn:{bt:'শিক্ষার্থীদের জন্য নির্ভুল উপস্থিতি হিসাব',c1:'কোনো তথ্য সংরক্ষণ হয় না',c2:'তিন ভাষা',c3:'অফলাইনেও কাজ করে',title:'উপস্থিতি হিসাব ক্যালকুলেটর',intro:'শুক্রবার ও অফিসিয়াল ছুটি বাদ দিয়ে আপনার উপস্থিতি, সর্বোচ্চ মিস করার সীমা এবং ভবিষ্যতের লক্ষ্য হিসাব করুন।',shareSite:'↗ ওয়েবসাইট শেয়ার',dlSite:'↓ ওয়েবসাইট ডাউনলোড',rules:'ক্লাসের নিয়ম',rulesSub:'সাপ্তাহিক রুটিন ও উপস্থিতির লক্ষ্য',start:'ক্লাস শুরুর তারিখ',off:'সাপ্তাহিক ছুটির দিন',d0:'রবিবার',d1:'সোমবার',d2:'মঙ্গলবার',d3:'বুধবার',d4:'বৃহস্পতিবার',d5:'শুক্রবার',d6:'শনিবার',hours:'প্রতিদিন ক্লাস (ঘণ্টা)',target:'লক্ষ্য উপস্থিতি (%)',prev:'আগের নিশ্চিত উপস্থিতি',prevSub:'সর্বশেষ জানা শতাংশ ও তারিখ',bd:'শেষ পার্সেন্টেজের তারিখ',bp:'সেদিনের উপস্থিতি (%)',ao:'হিসাবের তারিখ (আজ)',ab:'শেষ পার্সেন্টেজের পর অনুপস্থিত (ঘণ্টা)',abHint:'শেষ পার্সেন্টেজের পরের দিন থেকে আজ পর্যন্ত অনুপস্থিত ঘণ্টা লিখুন।',hol:'অফিসিয়াল ছুটি / ক্লাস না হওয়া দিন',holLabel:'প্রতি লাইনে একটি তারিখ (YYYY-MM-DD)',holHint:'নিশ্চিত ছুটির তারিখ বসানো আছে। শুক্রবার আলাদা করে বাদ দিতে হবে না।',fut:'ভবিষ্যৎ পরিকল্পনা',futSub:'কোন তারিখ পর্যন্ত দেখতে চান?',fd:'যে তারিখ পর্যন্ত হিসাব',fa:'সম্ভাব্য অনুপস্থিতি (ঘণ্টা)',faHint:'০ দিলে ধরা হবে আর কোনো ক্লাস মিস হবে না।',calc:'হিসাব করুন',result:'ফলাফল',cur:'বর্তমান উপস্থিতি',total:'এ পর্যন্ত মোট ক্লাস',missed:'এ পর্যন্ত অনুপস্থিত',forecast:'ভবিষ্যৎ তারিখে সম্ভাব্য উপস্থিতি',allow:'লক্ষ্যে থাকতে সর্বোচ্চ মিস',need:'লক্ষ্যের জন্য দরকারি উপস্থিতি',prompt:'তথ্য দিয়ে “হিসাব করুন” চাপুন।',dlRep:'↓ ফলাফল কার্ড (ছবি)',shRep:'↗ ফলাফল শেয়ার',prt:'▤ প্রিন্ট / PDF',priv:'গোপনীয়তা: এই ক্যালকুলেটর কারও তথ্য সংরক্ষণ করে না। হিসাব শুধু আপনার ডিভাইসে হয়, কোনো সার্ভার বা ডাটাবেসে কিছু যায় না। পেজ বন্ধ করলে সব মুছে যায়।',foot:'হিসাব ক্লাসের ঘণ্টা ধরে করা। প্রতিষ্ঠানের অফিসিয়াল রেকর্ডের সঙ্গে মিলিয়ে নিন।',e1:'সব তারিখ পূরণ করুন।',e2:'তারিখের ক্রম ঠিক করুন: ক্লাস শুরু ≤ শেষ পার্সেন্টেজ ≤ আজ ≤ ভবিষ্যৎ তারিখ।',e3:'ঘণ্টা, শতাংশ ও অনুপস্থিতির মান যাচাই করুন।',e4:'অনুপস্থিতির ঘণ্টা ওই সময়ের ক্লাসের ঘণ্টার চেয়ে বেশি।',e5:'ভবিষ্যৎ অনুপস্থিতি ভবিষ্যৎ ক্লাসের ঘণ্টার চেয়ে বেশি।',ok:'আপনার দেওয়া অনুপস্থিতি ধরে লক্ষ্য পূরণ হবে।',no:'এই অনুমানে লক্ষ্য পূরণ হবে না।',hr:' ঘণ্টা',copied:'কপি হয়েছে, এবার পেস্ট করুন।',tg:'লক্ষ্য ',rt:'Attendance Pro — রিপোর্ট'},
+ur:{bt:'طلبہ کے لیے درست حاضری حساب',c1:'کوئی ڈیٹا محفوظ نہیں',c2:'تین زبانیں',c3:'آف لائن بھی کام کرتا ہے',title:'حاضری کا حساب کیلکولیٹر',intro:'جمعہ اور سرکاری چھٹیاں نکال کر اپنی حاضری، زیادہ سے زیادہ غیر حاضری کی حد اور آئندہ ہدف کا حساب کریں۔',shareSite:'↗ ویب سائٹ شیئر',dlSite:'↓ ویب سائٹ ڈاؤن لوڈ',rules:'کلاس کے اصول',rulesSub:'ہفتہ وار معمول اور حاضری کا ہدف',start:'کلاس شروع ہونے کی تاریخ',off:'ہفتہ وار چھٹی',d0:'اتوار',d1:'پیر',d2:'منگل',d3:'بدھ',d4:'جمعرات',d5:'جمعہ',d6:'ہفتہ',hours:'روزانہ کلاس (گھنٹے)',target:'حاضری کا ہدف (%)',prev:'پچھلی تصدیق شدہ حاضری',prevSub:'آخری معلوم فیصد اور تاریخ',bd:'آخری فیصد کی تاریخ',bp:'اس دن حاضری (%)',ao:'حساب کی تاریخ (آج)',ab:'آخری فیصد کے بعد غیر حاضری (گھنٹے)',abHint:'آخری فیصد کے اگلے دن سے آج تک غیر حاضری کے گھنٹے لکھیں۔',hol:'سرکاری تعطیلات / کلاس نہ ہونے کے دن',holLabel:'ہر سطر میں ایک تاریخ (YYYY-MM-DD)',holHint:'تصدیق شدہ تعطیلات درج ہیں۔ جمعہ الگ سے نکالنے کی ضرورت نہیں۔',fut:'آئندہ منصوبہ',futSub:'کس تاریخ تک حساب دیکھنا ہے؟',fd:'جس تاریخ تک حساب چاہیے',fa:'ممکنہ غیر حاضری (گھنٹے)',faHint:'۰ کا مطلب ہے آئندہ کوئی کلاس مس نہیں ہوگی۔',calc:'حساب کریں',result:'نتیجہ',cur:'موجودہ حاضری',total:'اب تک کل کلاس',missed:'اب تک غیر حاضری',forecast:'آئندہ تاریخ پر متوقع حاضری',allow:'ہدف کے لیے زیادہ سے زیادہ غیر حاضری',need:'ہدف کے لیے مطلوبہ حاضری',prompt:'تفصیل درج کرکے “حساب کریں” دبائیں۔',dlRep:'↓ نتیجہ کارڈ (تصویر)',shRep:'↗ نتیجہ شیئر',prt:'▤ پرنٹ / PDF',priv:'رازداری: یہ کیلکولیٹر کسی کی معلومات محفوظ نہیں کرتا۔ حساب صرف آپ کے آلے پر ہوتا ہے، کوئی ڈیٹا کسی سرور یا ڈیٹابیس کو نہیں جاتا۔ صفحہ بند کرتے ہی سب ختم ہو جاتا ہے۔',foot:'حساب کلاس کے گھنٹوں کے مطابق ہے۔ ادارے کے سرکاری ریکارڈ سے تصدیق کرلیں۔',e1:'تمام تاریخیں درج کریں۔',e2:'تاریخوں کی ترتیب درست کریں: کلاس آغاز ≤ آخری فیصد ≤ آج ≤ آئندہ تاریخ۔',e3:'گھنٹوں، فیصد اور غیر حاضری کی قدریں چیک کریں۔',e4:'غیر حاضری کے گھنٹے اس مدت کی کلاسوں سے زیادہ ہیں۔',e5:'آئندہ غیر حاضری آئندہ کلاسوں سے زیادہ ہے۔',ok:'آپ کی درج کردہ غیر حاضری کے ساتھ ہدف پورا ہوگا۔',no:'اس اندازے میں ہدف پورا نہیں ہوگا۔',hr:' گھنٹے',copied:'کاپی ہوگیا، اب پیسٹ کریں۔',tg:'ہدف ',rt:'Attendance Pro — رپورٹ'},
+en:{bt:'Precise attendance for students',c1:'Nothing is saved',c2:'Three languages',c3:'Works offline',title:'Attendance Calculator',intro:'Work out your attendance, how many hours you can still miss, and where you will stand on a future date, with Fridays and official holidays excluded.',shareSite:'↗ Share website',dlSite:'↓ Download website',rules:'Class rules',rulesSub:'Weekly schedule and attendance target',start:'Class start date',off:'Weekly day off',d0:'Sunday',d1:'Monday',d2:'Tuesday',d3:'Wednesday',d4:'Thursday',d5:'Friday',d6:'Saturday',hours:'Classes per day (hours)',target:'Target attendance (%)',prev:'Last confirmed attendance',prevSub:'Latest known percentage and its date',bd:'Date of last percentage',bp:'Attendance that day (%)',ao:'Calculation date (today)',ab:'Absence since last percentage (hours)',abHint:'Enter absent hours from the day after the last percentage through today.',hol:'Official holidays / days without classes',holLabel:'One date per line (YYYY-MM-DD)',holHint:'Confirmed holidays are prefilled. Your weekly day off is excluded automatically.',fut:'Future plan',futSub:'How far ahead do you want to look?',fd:'Calculate up to',fa:'Expected absence (hours)',faHint:'Enter 0 if you expect to miss no more classes.',calc:'Calculate',result:'Results',cur:'Current attendance',total:'Total classes so far',missed:'Absence so far',forecast:'Projected attendance on the future date',allow:'Most you can still miss',need:'Attendance needed to hit target',prompt:'Fill in your details and press Calculate.',dlRep:'↓ Result card (image)',shRep:'↗ Share result',prt:'▤ Print / PDF',priv:'Privacy: this calculator saves nobody’s data. Everything is calculated on your own device, nothing goes to a server or database, and it is all cleared when you close the page.',foot:'Calculated from class hours. Check against your institution’s official record.',e1:'Please fill in all dates.',e2:'Check date order: class start ≤ last percentage ≤ today ≤ future date.',e3:'Check the hours, percentage and absence values.',e4:'Absence hours exceed the class hours in that period.',e5:'Future absence exceeds the future class hours.',ok:'You will meet the target with the absence entered.',no:'The target will not be met under this estimate.',hr:' h',copied:'Copied. Paste it anywhere.',tg:'Target ',rt:'Attendance Pro — Report'}};
+function setLang(v){lang=v;const t=T[v];document.documentElement.lang=v;document.documentElement.dir=v==='ur'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>{if(t[e.dataset.i])e.textContent=t[e.dataset.i]});
+ document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.l===v));
+ $('tag').textContent=t.tg+$('target').value+'%'}
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))},iso=d=>d.toISOString().slice(0,10),nx=d=>new Date(d.getTime()+D);
+function cnt(a,b,off,H){let n=0;for(let t=a.getTime();t<=b.getTime();t+=D){const d=new Date(t);if(d.getUTCDay()!==off&&!H.has(iso(d)))n++}return n}
+const f1=n=>(Math.round(n*10)/10).toString(),fh=n=>f1(n)+T[lang].hr;
+function calc(){const t=T[lang],er=m=>{$('err').textContent=t[m];return false};$('err').textContent='';
+ const s=pd($('start').value),bd=pd($('bd').value),ao=pd($('ao').value),fd=pd($('fd').value);
+ if(!s||!bd||!ao||!fd)return er('e1');if(!(s<=bd&&bd<=ao&&ao<=fd))return er('e2');
+ const hr=+$('hours').value,tg=+$('target').value,bp=+$('bp').value,ab=+$('ab').value,fa=+$('fa').value,off=+$('off').value;
+ if(!(hr>0&&tg>=1&&tg<=100&&bp>=0&&bp<=100&&ab>=0&&fa>=0))return er('e3');
+ const H=new Set($('hl').value.split(/\s+/).filter(Boolean));
+ const bT=cnt(s,bd,off,H)*hr,nT=cnt(nx(bd),ao,off,H)*hr,fH=cnt(nx(ao),fd,off,H)*hr;
+ if(ab>nT)return er('e4');if(fa>fH)return er('e5');
+ const T0=bT+nT,M=bT*(1-bp/100)+ab;if(T0<=0)return er('e3');
+ const cur=(T0-M)/T0*100,F=T0+fH,fc=(F-M-fa)/F*100,slack=F*(1-tg/100)-M,allow=Math.max(0,Math.floor(slack+1e-9)),need=Math.max(0,Math.ceil(tg/100*F-(T0-M)-1e-9));
+ $('cur').textContent=f1(cur)+'%';$('tot').textContent=fh(T0);$('mis').textContent=fh(M);$('fc').textContent=f1(fc)+'%';$('al').textContent=fh(allow);$('nd').textContent=fh(need);
+ const fg=$('fg');fg.style.strokeDashoffset=408*(1-Math.min(100,Math.max(0,cur))/100);fg.style.stroke=cur>=tg?'#0e5a45':'#b4472f';
+ const good=fc>=tg;R={cur,T0,M,fc,allow,need,tg,fd:$('fd').value};$('msg').className='note '+(good?'ok':'no');$('msg').textContent=good?t.ok:t.no;
+ rep=[t.rt,'',t.cur+': '+f1(cur)+'%',t.total+': '+fh(T0),t.missed+': '+fh(M),t.forecast+' ('+$('fd').value+'): '+f1(fc)+'%',t.allow+': '+fh(allow),t.need+': '+fh(need),'',t.tg+tg+'%','','Designed by Hasan (West Bengal)'].join('\n');
+ $('tag').textContent=t.tg+tg+'%';return true}
+function cardBlob(){return new Promise(res=>{const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d'),t=T[lang],rtl=lang==='ur',ff=rtl?'"Noto Naskh Arabic","Geeza Pro",serif':'"Noto Sans Bengali",system-ui,sans-serif',W=540;
+ const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#06261f');g.addColorStop(1,'#0e5a45');x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.strokeStyle='#e8cc86';x.lineWidth=3;x.strokeRect(36,36,1008,1278);x.strokeStyle='#e8cc8655';x.lineWidth=1;x.strokeRect(52,52,976,1246);
+ x.textAlign='center';x.direction=rtl?'rtl':'ltr';
+ const tx=(s,cx,y,sz,col,wt,mw)=>{x.fillStyle=col;x.font=(wt||400)+' '+sz+'px '+ff;x.fillText(s,cx,y,mw||900)};
+ const box=(bx,by,bw,bh,lab,val,hi)=>{x.fillStyle=hi?'#e8cc86':'#ffffff16';x.beginPath();x.roundRect?x.roundRect(bx,by,bw,bh,26):x.rect(bx,by,bw,bh);x.fill();tx(lab,bx+bw/2,by+48,25,hi?'#06261f':'#e8cc86',600,bw-40);tx(val,bx+bw/2,by+bh-32,52,hi?'#06261f':'#fff',800,bw-40)};
+ tx('Nadwa Attendance Pro',W,135,46,'#e8cc86',800);tx(t.title,W,190,28,'#cfe5da');
+ const p=Math.min(100,Math.max(0,R.cur))/100;x.lineWidth=26;x.lineCap='round';x.strokeStyle='#ffffff22';x.beginPath();x.arc(W,480,200,0,7);x.stroke();
+ x.strokeStyle=R.cur>=R.tg?'#e8cc86':'#e8836a';x.beginPath();x.arc(W,480,200,-1.5708,-1.5708+6.2832*p);x.stroke();
+ tx(f1(R.cur)+'%',W,505,118,'#fff',800);tx(t.cur,W,565,28,'#cfe5da');tx(t.tg+R.tg+'%',W,742,30,'#e8cc86',700);
+ box(60,775,450,150,t.total,fh(R.T0));box(570,775,450,150,t.missed,fh(R.M));box(60,945,450,150,t.allow,fh(R.allow));box(570,945,450,150,t.need,fh(R.need));box(60,1115,960,125,t.forecast+' · '+R.fd,f1(R.fc)+'%',1);
+ tx('Designed by Hasan (West Bengal)',W,1282,24,'#e8cc86',600);
+ c.toBlob(res,'image/png')})}
+function save(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+async function share(title,text,url){try{if(navigator.share){await navigator.share(url?{title,text,url}:{title,text});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url?text+'\n'+url:text);alert(T[lang].copied)}catch(e){prompt('Copy:',url?text+'\n'+url:text)}}
+const isWeb=/^https?:/.test(location.href);
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);calc()});
+$('calc').onclick=calc;$('target').oninput=()=>$('tag').textContent=T[lang].tg+$('target').value+'%';
+$('dlSite').onclick=()=>save('attendance-calculator-pro.html','<!doctype html>\n'+document.documentElement.outerHTML,'text/html');
+$('shareSite').onclick=()=>share('Attendance Calculator Pro',T[lang].title+' — Designed by Hasan (West Bengal)',isWeb?location.href.split('#')[0]:'');
+$('dlRep').onclick=async()=>{if(!R&&!calc())return;save('attendance-result.png',await cardBlob())};
+$('shRep').onclick=async()=>{if(!R&&!calc())return;const f=new File([await cardBlob()],'attendance-result.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:T[lang].rt,text:rep});return}}catch(e){if(e.name==='AbortError')return}share(T[lang].rt,rep,'')};
+$('prt').onclick=()=>window.print();
+setLang('bn');calc();
+</script></body></html>
